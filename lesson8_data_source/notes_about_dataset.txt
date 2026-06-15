@@ -1,0 +1,25 @@
+Seattle Airbnb Capstone Dataset
+For my CTD Capstone project, I am using the Seattle Airbnb Dataset
+from Dataset path in Kaggle:
+     /kaggle/input/datasets/organizations/airbnb/seattle
+The dataset includes 3 CSV files:
+
+1. calendar.csv
+This file constains data-level availability and price information
+for Airbnb listings.
+
+2. listings.csv
+This file contains detailed information about each Airbnb listing, 
+such as neighborhood, room type, price, number of reviews, 
+review scores, and availability.
+
+3. reviews.csv
+This file contains Airbnb review information, including 
+listing IDs, review dates, reviewer IDs, and review comments.
+
+I chose this dataset because it can be used to analyze
+Airbnb prices, neighborhoods, room types, reviews, and 
+availability in Seattle. This dataset works well for data 
+cleaning, SQLite database storage, and Streamlit dashboard
+visualizations.
+
