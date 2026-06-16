@@ -1,4 +1,3 @@
-import sqlite3
 from pathlib import Path
 
 import pandas as pd
@@ -6,7 +5,7 @@ import plotly.express as px
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "db" / "airbnb.db"
+
 CLEAN_PATH = ROOT / "data" / "clean" / "listings_clean.csv"
 
 st.set_page_config(page_title="Seattle Airbnb Dashboard", layout="wide")
@@ -14,15 +13,8 @@ st.set_page_config(page_title="Seattle Airbnb Dashboard", layout="wide")
 st.title("Seattle Airbnb Capstone Dashboard")
 st.write("This dashboard explores Seattle Airbnb listings by neighborhood, room type, price, and review score.")
 
-# If database is missing, recreate it from cleaned CSV
-if not DB_PATH.exists():
-    listings_clean = pd.read_csv(CLEAN_PATH)
-    with sqlite3.connect(DB_PATH) as conn:
-        listings_clean.to_sql("listings", conn, if_exists="replace", index=False)
-
-# Load data from SQLite
-with sqlite3.connect(DB_PATH) as conn:
-    df = pd.read_sql_query("SELECT * FROM listings", conn)
+# Cleaned Data
+df = pd.read_csv(CLEAN_PATH)
 
 st.subheader("Dataset Preview")
 st.write(df.head())
